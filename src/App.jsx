@@ -41,6 +41,32 @@ const EXPERIENCE = [
   { role: "Full-Stack Intern", company: "Infosys Springboard", period: "Aug 2025 – Oct 2025", desc: "Created an intuitive web platform for journey management. This project involved designing a user-friendly interface and implementing the complete frontend experience.",color: "#9b5de5" },
 ];
 
+const socialLinks = [
+  {
+    name: "GitHub",
+    icon: "◎",
+    color: C.a1,
+    url: "https://github.com/mayankrajput5455"
+  },
+  {
+    name: "LinkedIn",
+    icon: "◈",
+    color: C.a2,
+    url: "https://linkedin.com/in/mayank5455"
+  },
+  {
+    name: "LeetCode",
+    icon: "⬡",
+    color: C.a3,
+    url: "https://leetcode.com/u/mayankrajput5455/"
+  },
+  {
+    name: "Portfolio",
+    icon: "◬",
+    color: C.a4,
+    url: "https://my-portfolio-blush-mu-68.vercel.app/"
+  }
+];
 // ─── PARTICLE FIELD ────────────────────────────────────────────────
 function ParticleField() {
   const canvasRef = useRef(null);
@@ -595,11 +621,40 @@ function ContactSection() {
 
         {/* Social links */}
         <div style={{ display: "flex", justifyContent: "center", gap: 28, marginTop: 48 }}>
-          {[["GitHub","◎",C.a1], ["LinkedIn","◈",C.a2], ["Twitter","⬡",C.a3], ["Dribbble","◬",C.a4]].map(([s, icon, col]) => (
-            <a key={s} href="#" style={{ display: "flex", alignItems: "center", gap: 7, color: C.muted, fontSize: 13, textDecoration: "none", letterSpacing: "0.06em", transition: "color 0.2s, transform 0.2s", padding: "8px 16px", borderRadius: 50, border: `1px solid transparent` }}
-              onMouseEnter={e => { e.currentTarget.style.color = col; e.currentTarget.style.borderColor = col+"33"; e.currentTarget.style.background = col+"10"; e.currentTarget.style.transform = "translateY(-3px)"; }}
-              onMouseLeave={e => { e.currentTarget.style.color = C.muted; e.currentTarget.style.borderColor = "transparent"; e.currentTarget.style.background = "transparent"; e.currentTarget.style.transform = "none"; }}>
-              <span style={{ fontSize: 16 }}>{icon}</span> {s}
+          {socialLinks.map((item) => (
+            <a
+              key={item.name}
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 7,
+                color: C.muted,
+                fontSize: 13,
+                textDecoration: "none",
+                letterSpacing: "0.06em",
+                transition: "color 0.2s, transform 0.2s",
+                padding: "8px 16px",
+                borderRadius: 50,
+                border: `1px solid transparent`
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.color = item.color;
+                e.currentTarget.style.borderColor = item.color + "33";
+                e.currentTarget.style.background = item.color + "10";
+                e.currentTarget.style.transform = "translateY(-3px)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.color = C.muted;
+                e.currentTarget.style.borderColor = "transparent";
+                e.currentTarget.style.background = "transparent";
+                e.currentTarget.style.transform = "none";
+              }}
+            >
+              <span style={{ fontSize: 16 }}>{item.icon}</span>
+              {item.name}
             </a>
           ))}
         </div>
@@ -641,7 +696,7 @@ export default function Portfolio() {
         <div style={{ height: 1, margin: "0 48px", background: `linear-gradient(90deg, transparent, ${C.a1}33, ${C.a2}33, transparent)` }} />
         <ContactSection />
         <footer style={{ textAlign: "center", padding: "40px 48px", color: C.muted, fontSize: 12, borderTop: `1px solid ${C.border}`, letterSpacing: "0.06em" }}>
-          DESIGNED &amp; BUILT BY ALEX CHEN · {new Date().getFullYear()}
+          DESIGNED &amp; BUILT BY MAYANK SINGH · {new Date().getFullYear()}
         </footer>
       </div>
     </div>
